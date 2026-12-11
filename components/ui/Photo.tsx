@@ -2,6 +2,7 @@
 
 import Image, { type ImageLoader, type ImageProps } from "next/image";
 import type { SiteImage } from "@/data/images";
+import { asset } from "@/lib/asset";
 
 /**
  * Unsplash（imgix）用ローダー
@@ -22,5 +23,5 @@ export const loaderFor = (src: string) => (src.startsWith("https://images.unspla
 type PhotoProps = Omit<ImageProps, "src" | "alt" | "loader"> & { image: SiteImage; alt?: string };
 
 export function Photo({ image, alt, sizes = "100vw", quality = 75, ...rest }: PhotoProps) {
-  return <Image src={image.src} alt={alt ?? image.alt} sizes={sizes} quality={quality} loader={loaderFor(image.src)} {...rest} />;
+  return <Image src={asset(image.src)} alt={alt ?? image.alt} sizes={sizes} quality={quality} loader={loaderFor(image.src)} {...rest} />;
 }

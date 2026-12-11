@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, Plus } from "lucide-react";
 import type { GalleryItem } from "@/data/content";
 import { loaderFor } from "@/components/ui/Photo";
+import { asset } from "@/lib/asset";
 
 const spanClass: Record<GalleryItem["span"], string> = {
   large: "col-span-2 row-span-2",
@@ -101,7 +102,7 @@ export function GalleryGrid({ items, filterable = false }: { items: GalleryItem[
               aria-label={`拡大表示：${item.image.alt}`}
             >
               <Image
-                src={item.image.src}
+                src={asset(item.image.src)}
                 loader={loaderFor(item.image.src)}
                 alt={item.image.alt}
                 fill
@@ -150,7 +151,7 @@ export function GalleryGrid({ items, filterable = false }: { items: GalleryItem[
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
-              <Image loader={loaderFor(current.image.src)} src={current.image.src} alt={current.image.alt} fill sizes="90vw" quality={85} className="object-contain" />
+              <Image loader={loaderFor(current.image.src)} src={asset(current.image.src)} alt={current.image.alt} fill sizes="90vw" quality={85} className="object-contain" />
               <figcaption className="absolute -bottom-10 left-0 right-0 flex justify-between text-xs text-ivory/70">
                 <span>{current.image.alt}</span>
                 <span className="label !tracking-[0.2em]">

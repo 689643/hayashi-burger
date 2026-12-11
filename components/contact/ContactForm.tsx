@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { AlertCircle, ArrowRight, Check } from "lucide-react";
+import { asset } from "@/lib/asset";
 import { LIMITS, normalize, validate, type ContactErrors, type ContactInput } from "@/lib/contact";
 
 type Step = "input" | "confirm" | "complete";
@@ -71,7 +72,7 @@ export function ContactForm({ configured }: { configured: boolean }) {
     setSending(true);
     setFailure(null);
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(asset("/api/contact"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...values, website: honeypot, startedAt: startedAt.current }),
@@ -82,7 +83,7 @@ export function ContactForm({ configured }: { configured: boolean }) {
         setValues(initial);
       } else {
         if (data.errors) setErrors(data.errors);
-        setFailure(data.code ?? "send_failed");
+        setFailure(data.code ?? (res.status === 404 || res.status === 405 ? "not_configured" : "send_failed"));
       }
     } catch {
       setFailure("network");

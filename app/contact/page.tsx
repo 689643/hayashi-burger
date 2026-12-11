@@ -8,11 +8,9 @@ export const metadata = pageMeta({
   path: "/contact",
 });
 
-// 送信先の設定有無を実行時に判定するため動的レンダリング
-export const dynamic = "force-dynamic";
-
 export default function ContactPage() {
-  const configured = Boolean(process.env.CONTACT_FORWARD_ENDPOINT);
+  // 送信先の設定有無（ビルド時に判定。環境変数を変更したら再デプロイしてください）
+  const configured = process.env.GITHUB_PAGES !== "true" && Boolean(process.env.CONTACT_FORWARD_ENDPOINT);
   return (
     <>
       <PageHero en="Contact" ja="お問い合わせ" crumbs={[{ name: "CONTACT", path: "/contact" }]} />

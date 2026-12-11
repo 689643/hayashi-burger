@@ -3,6 +3,8 @@ import { site } from "@/data/site";
 import { menu } from "@/data/menu";
 import { news } from "@/data/news";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
   const now = new Date();

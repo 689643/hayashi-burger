@@ -39,6 +39,16 @@ Next.js が表示サイズに合わせて自動で AVIF / WebP に変換して�
 `data/site.ts` の `shop` に値を入れると、フッター・店舗ページ・トップページ・構造化データ（JSON-LD）に自動で反映されます。
 `null` の項目は構造化データに出力されません。
 
+## プレビュー公開（GitHub Pages）
+
+`master` に push すると GitHub Actions（`.github/workflows/pages.yml`）が静的書き出しを行い、
+https://689643.github.io/hayashi-burger/ に自動公開します。
+
+- 静的配信のため **お問い合わせの送信は動作しません**（フォームは「送信先準備中」と表示）。
+- 画像の自動最適化（WebP/AVIF）は行われず、元の JPEG がそのまま配信されます。
+- 本番運用は Vercel など Next.js のサーバー機能が使えるホスティングを推奨します（設定変更は不要）。
+- ローカルで同じ書き出しを試す場合：`GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/hayashi-burger npx next build`（出力は `out/`）
+
 ## お問い合わせフォーム
 
 - 入力チェック → 確認画面 → 送信 → 完了画面の流れです。

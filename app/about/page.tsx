@@ -6,6 +6,7 @@ import { images } from "@/data/images";
 import { philosophy } from "@/data/content";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
+import { asset } from "@/lib/asset";
 
 export const metadata = pageMeta({
   title: "ABOUT ブランド紹介",
@@ -143,11 +144,11 @@ export default function AboutPage() {
             <Reveal delay={0.24} className="flex aspect-square flex-col items-center justify-center gap-8 border border-ink/15">
               <div className="flex items-end gap-5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/brand/favicon.svg" alt="ファビコン（64px）" width={64} height={64} />
+                <img src={asset("/brand/favicon.svg")} alt="ファビコン（64px）" width={64} height={64} />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/brand/favicon.svg" alt="ファビコン（32px）" width={32} height={32} />
+                <img src={asset("/brand/favicon.svg")} alt="ファビコン（32px）" width={32} height={32} />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/brand/favicon.svg" alt="ファビコン（16px）" width={16} height={16} />
+                <img src={asset("/brand/favicon.svg")} alt="ファビコン（16px）" width={16} height={16} />
               </div>
               <span className="label text-ink/60">Favicon</span>
             </Reveal>

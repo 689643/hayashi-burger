@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 import { LATIN, MONOGRAM, layout } from "@/lib/brand-paths";
 
+export const dynamic = "force-static";
+
 export const alt = "HAYASHI BURGER — THE ART OF BURGER.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
